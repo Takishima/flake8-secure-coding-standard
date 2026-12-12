@@ -48,6 +48,8 @@ def test_chmod_get_mode(s, expected):
     [
         'stat.ST_MODE',
         'bla.S_IREAD',
+        '+stat.S_IREAD',
+        'stat.S_IREAD >> stat.S_IWRITE',
     ],
 )
 def test_chmod_get_mode_invalid(s):
@@ -142,9 +144,13 @@ def test_chmod(mocker, platform, enabled_platform, fname, arg_type, forbidden, s
     's',
     [
         'os.chmod("file.txt", stat.ST_MODE)',
+        'os.chmod("file.txt", (attr >> 16) & 0o777)',
         'os.chmod("file.txt", other.S_IRWXO)',
         'os.chmod("file.txt", mode)',
         'os.chmod("file.txt", mode=mode)',
+        'os.chmod(*args)',
+        'os.chmod(*args, follow_symlinks=True)',
+        'os.chmod("file.txt", **kwargs)',
     ],
 )
 def test_chmod_no_warning(mocker, platform, s):

@@ -410,9 +410,9 @@ def _chmod_get_mode(node):
         and node.value.id == 'stat'
     ):
         return getattr(stat, node.attr)
-    if isinstance(node, ast.UnaryOp):
+    if isinstance(node, ast.UnaryOp) and type(node.op) in _unop:
         return _unop[type(node.op)](_chmod_get_mode(node.operand))
-    if isinstance(node, ast.BinOp):
+    if isinstance(node, ast.BinOp) and type(node.op) in _binop:
         return _binop[type(node.op)](_chmod_get_mode(node.left), _chmod_get_mode(node.right))
 
     msg = f'Do not know how to process node: {ast.dump(node)}'
@@ -430,6 +430,11 @@ def _chmod_has_wx_for_go(node):
         mode_node = next((keyword.value for keyword in node.keywords if keyword.arg == 'mode'), None)
 
     if mode_node is None:
+        if any(isinstance(arg, ast.Starred) for arg in node.args) or any(
+            keyword.arg is None for keyword in node.keywords
+        ):
+            # The mode may be in `*args` or `**kwargs`, e.g. `os.chmod(*args)`
+            return False
         # NB: this would be from invalid code such as `os.chmod("file.txt")`
         msg = 'Unable to extract `mode` argument from function call!'
         raise RuntimeError(msg)

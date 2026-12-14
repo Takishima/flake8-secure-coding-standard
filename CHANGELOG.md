@@ -9,6 +9,14 @@ Changes that are not released yet are stored as fragments in the [changelog.d](c
 
 <!-- towncrier release notes start -->
 
+## [v1.5.3](https://github.com/Takishima/flake8-secure-coding-standard/releases/tag/v1.5.3) - 2026-12-14
+
+### Fixed
+
+- Fix crash on `open()` calls whose mode is a constant other than a string, such as `open(url, 1)`
+- Fix crash on `os.chmod()` calls that may pass the mode in `*args` or `**kwargs`, such as `os.chmod(*args)`
+- Fix crash on `os.chmod()` calls whose mode uses an operator the check cannot evaluate, such as `>>`
+
 ## [v1.5.2](https://github.com/Takishima/flake8-secure-coding-standard/releases/tag/v1.5.2) - 2026-11-22
 
 ### Repository

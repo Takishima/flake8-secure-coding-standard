@@ -196,7 +196,7 @@ def _is_builtin_open_for_writing(node: ast.Call) -> bool:
                         return True  # variable -> to be on the safe side, flag as inappropriate
                     mode = keyword.value.value
                     break
-        if any(m in mode for m in 'awx'):
+        if isinstance(mode, str) and any(m in mode for m in 'awx'):
             # Cover:
             #  * open(..., "w").
             #  * open(..., "wb").

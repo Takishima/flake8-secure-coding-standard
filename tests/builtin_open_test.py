@@ -34,6 +34,10 @@ def results(s):
         'with open("file.txt") as fd: fd.read()',
         'with bla.open("file.txt") as fd: fd.read()',
         'with bla.open("file.txt", "w") as fd: fd.read()',
+        # A function that shadows the builtin `open`, as in the `webbrowser` module
+        'open(url, 1)',
+        'open(url, mode=2)',
+        'open("file.txt", None)',
     ],
 )
 def test_builtin_open_ok(s):

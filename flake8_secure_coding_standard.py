@@ -771,7 +771,7 @@ class Plugin:  # pylint: disable=R0903
         class OctalModeAction(argparse.Action):
             """Action class for octal mode options."""
 
-            def __call__(self, parser, namespace, values, option_string=None):  # ruff: ignore[unused-method-argument]
+            def __call__(self, parser, namespace, values, option_string=None):  # ruff: ignore[unused-method-parameter]
                 setattr(namespace, self.dest, _read_octal_mode_option(self.dest, values, _DEFAULT_MAX_MODE))
 
         action = {'action': OctalModeAction}
